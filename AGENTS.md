@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+
+- MAZAJ is a client-side menu: keep content in `src/data/menu.ts` and CDN asset pointers under `src/assets`; add no backend unless persistence is requested.
