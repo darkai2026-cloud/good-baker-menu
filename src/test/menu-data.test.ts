@@ -52,7 +52,7 @@ describe("MAZAJ menu prices", () => {
   });
 
   it("keeps every bakery size price", () => {
-    expect(category("bakery").items).toEqual([
+    expect(category("bakery").items.map(({ description, ...item }) => item)).toEqual([
       {
         name: "Zaatar",
         image: "zaatar",

@@ -17,12 +17,12 @@ function MenuCard({ item, priority }: { item: MenuItem; priority: boolean }) {
   return (
     <article className="overflow-hidden rounded-2xl border border-border/70 bg-card shadow-menu">
       {imageUrl ? (
-        <div className="aspect-[16/10] overflow-hidden bg-secondary">
+        <div className="aspect-[16/10] overflow-hidden bg-card p-5">
           <img
             src={imageUrl}
             alt={item.name}
             loading={priority ? "eager" : "lazy"}
-            className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.025]"
+            className="h-full w-full object-contain transition-transform duration-500 hover:scale-[1.025]"
           />
         </div>
       ) : null}
@@ -31,6 +31,10 @@ function MenuCard({ item, priority }: { item: MenuItem; priority: boolean }) {
         <h3 className="inline-block border-b-2 border-accent pb-1 text-[15px] font-extrabold tracking-tight text-card-foreground">
           {item.name}
         </h3>
+
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+          {item.description}
+        </p>
 
         {item.variants ? (
           <div className="mt-5 grid grid-cols-3 gap-2">

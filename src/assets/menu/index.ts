@@ -2,7 +2,7 @@ type AssetPointer = {
   url: string;
 };
 
-const pointers = import.meta.glob<AssetPointer>("./*.asset.json", {
+const pointers = import.meta.glob<AssetPointer>("./*-cutout.webp.asset.json", {
   eager: true,
   import: "default",
 });
@@ -10,7 +10,7 @@ const pointers = import.meta.glob<AssetPointer>("./*.asset.json", {
 export const menuImages: Record<string, string> = Object.fromEntries(
   Object.entries(pointers).map(([path, pointer]) => {
     const filename = path.split("/").pop() ?? path;
-    const key = filename.replace(/\.(jpg|png)\.asset\.json$/, "");
+    const key = filename.replace(/-cutout\.webp\.asset\.json$/, "");
     return [key, pointer.url];
   }),
 );

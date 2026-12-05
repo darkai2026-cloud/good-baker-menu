@@ -32,3 +32,5 @@ use the editor.
 ## Application architecture
 
 - MAZAJ is a client-side menu: keep content in `src/data/menu.ts` and CDN asset pointers under `src/assets`; add no backend unless persistence is requested.
+
+- Menu photo lookup uses `*-cutout.webp.asset.json` pointers; retain original photo pointers so earlier deployments keep working.
